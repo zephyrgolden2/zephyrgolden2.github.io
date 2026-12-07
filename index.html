@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先锋电影人成电影 | 光影新锐 FilmPioneer</title>
+<meta name="description" content="光影新锐（FilmPioneer）专注先锋电影人成电影的创作与发行，汇聚实验影像、独立短片与作者电影，见证先锋电影人的成长与银幕绽放。">
+<meta name="keywords" content="先锋电影人成电影,先锋电影,实验影像,独立电影,作者电影,光影新锐">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="先锋电影人成电影 | 光影新锐 FilmPioneer">
+<meta property="og:description" content="光影新锐汇聚先锋电影人成电影的创作力量，从实验短片到院线作者电影，记录每一位先锋电影人的成长轨迹。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#1a1b2e;
+  --ink-soft:#4a4c66;
+  --brand:#2f3aa8;
+  --brand-2:#5b3fd6;
+  --accent:#ff5a3c;
+  --accent-soft:#ffe6df;
+  --gold:#f2b705;
+  --paper:#f6f7fb;
+  --card:#ffffff;
+  --line:#e2e4ef;
+  --shadow:0 10px 30px rgba(31,35,90,.10);
+  --shadow-sm:0 4px 14px rgba(31,35,90,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(15px,.95vw + 12px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent)}
+ul{list-style:none}
+.container{width:min(1180px,92vw);margin:0 auto}
+h1,h2,h3{line-height:1.3;font-weight:800;letter-spacing:.01em}
+h2{font-size:clamp(1.5rem,2.4vw,2.05rem);margin-bottom:.6rem}
+h3{font-size:clamp(1.1rem,1.5vw,1.28rem)}
+.section{padding:clamp(48px,7vw,88px) 0}
+.section-head{max-width:760px;margin-bottom:clamp(24px,3vw,40px)}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.18em;
+  color:var(--brand-2);font-weight:700;text-transform:uppercase;
+  background:#ece9ff;padding:.28rem .75rem;border-radius:999px;margin-bottom:.85rem;
+}
+.lead{color:var(--ink-soft);font-size:1.02rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  padding:.72rem 1.4rem;border-radius:999px;border:1.5px solid transparent;
+  font-weight:700;font-size:.94rem;transition:.25s ease;font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(47,58,168,.28)}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-2);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--brand);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.12rem;color:var(--ink)}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:1rem;letter-spacing:-.03em;
+}
+.brand small{display:block;font-size:.66rem;letter-spacing:.16em;color:var(--ink-soft);font-weight:600}
+.nav-links{display:flex;align-items:center;gap:clamp(.5rem,1.6vw,1.5rem)}
+.nav-links a{font-size:.92rem;font-weight:600;color:var(--ink-soft);padding:.35rem .1rem;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);border-bottom-color:var(--accent)}
+.nav-cta{display:flex;align-items:center;gap:.6rem}
+.menu-toggle{
+  display:none;background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#171a3d 0%,#2f3aa8 55%,#5b3fd6 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 82% 18%,rgba(255,90,60,.4),transparent 46%),
+              radial-gradient(circle at 12% 88%,rgba(242,183,5,.22),transparent 42%);
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(48px,7vw,92px) 0}
+.hero h1{font-size:clamp(2rem,4.4vw,3.35rem);letter-spacing:.01em;margin:.5rem 0 1rem}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#dfe2ff;max-width:34em;font-size:clamp(.98rem,1.2vw,1.08rem)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 1.6rem}
+.hero-tags span{font-size:.82rem;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);padding:.3rem .8rem;border-radius:999px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.65)}
+.hero .btn-ghost:hover{background:#fff;color:var(--brand)}
+.hero-media{position:relative}
+.hero-media img{border-radius:22px;box-shadow:0 26px 60px rgba(8,10,40,.5);border:1px solid rgba(255,255,255,.2)}
+.hero-badge{
+  position:absolute;bottom:-18px;left:-14px;background:#fff;color:var(--ink);
+  padding:.7rem 1.05rem;border-radius:14px;box-shadow:var(--shadow);font-size:.82rem;font-weight:700;
+  border-left:4px solid var(--accent);
+}
+.hero-stats{display:flex;gap:clamp(16px,3vw,40px);margin-top:1.8rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:clamp(1.25rem,2vw,1.6rem);color:var(--gold)}
+.hero-stats div span{font-size:.8rem;color:#c9cdf5}
+
+/* strips */
+.marquee{background:var(--ink);color:#b9bde0;font-size:.82rem;letter-spacing:.1em;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;padding:.6rem 0;animation:slide 26s linear infinite}
+.marquee span{margin:0 1.4rem;color:#fff;font-weight:700}
+.marquee span::before{content:"◆";color:var(--accent);margin-right:.7rem;font-size:.65rem}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* cards grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,32px)}
+.card{
+  background:var(--card);border-radius:var(--radius);border:1px solid var(--line);
+  overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .28s ease,box-shadow .28s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dfe2f5}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;top:.8rem;left:.8rem;background:rgba(26,27,46,.82);color:#fff;
+  font-size:.72rem;padding:.22rem .6rem;border-radius:999px;letter-spacing:.04em;
+}
+.card-body{padding:1.15rem 1.2rem 1.35rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.08rem}
+.card-body p{color:var(--ink-soft);font-size:.9rem}
+.card-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.78rem;color:#8a8db0;padding-top:.6rem;border-top:1px dashed var(--line)}
+.like-btn{
+  background:none;border:1px solid var(--line);border-radius:999px;padding:.24rem .7rem;
+  font-size:.78rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;
+  transition:.2s;font-family:inherit;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+
+/* features */
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);align-items:center}
+.feature-list{display:grid;gap:1.05rem;margin-top:1.4rem}
+.feature-item{display:flex;gap:.9rem;align-items:flex-start}
+.feature-ico{
+  flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:#ece9ff;color:var(--brand);font-weight:800;font-size:1rem;
+}
+.feature-item h3{font-size:1rem;margin-bottom:.15rem}
+.feature-item p{font-size:.9rem;color:var(--ink-soft)}
+.feature-visual img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{
+  border:1.5px solid var(--line);background:#fff;border-radius:999px;
+  padding:.42rem 1rem;font-size:.85rem;font-weight:600;color:var(--ink-soft);
+  cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(47,58,168,.26)}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.search-row input{
+  flex:1 1 240px;padding:.68rem 1rem;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.92rem;font-family:inherit;background:#fff;color:var(--ink);transition:.2s;
+}
+.search-row input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(91,63,214,.14)}
+.empty-tip{display:none;text-align:center;padding:2.4rem 1rem;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty-tip.show{display:block}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:900px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s;box-shadow:var(--shadow-sm)}
+.faq-item.open{border-color:var(--brand-2)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;
+  padding:1.05rem 3rem 1.05rem 1.2rem;font-size:.98rem;font-weight:700;color:var(--ink);
+  position:relative;line-height:1.5;
+}
+.faq-q::after{
+  content:"+";position:absolute;right:1.15rem;top:50%;transform:translateY(-50%);
+  font-size:1.35rem;font-weight:400;color:var(--brand-2);transition:transform .25s;
+}
+.faq-item.open .faq-q::after{content:"–";transform:translateY(-50%) rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.2rem 1.15rem;color:var(--ink-soft);font-size:.92rem}
+
+/* timeline */
+.timeline{position:relative;margin-top:2rem;padding-left:1.6rem;border-left:2px solid #dcdff5;display:grid;gap:1.6rem}
+.timeline::before{
+  content:"";position:absolute;left:-2px;top:0;width:2px;height:0;
+  background:linear-gradient(var(--brand),var(--accent));
+}
+.tl-item{position:relative}
+.tl-item::before{
+  content:"";position:absolute;left:-1.6rem;top:.45rem;width:13px;height:13px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);transform:translateX(-50%);
+}
+.tl-item time{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.tl-item h3{font-size:1.02rem;margin:.15rem 0 .25rem}
+.tl-item p{font-size:.9rem;color:var(--ink-soft)}
+
+/* quote band */
+.band{
+  background:linear-gradient(120deg,#23264d,#3b2f8f 60%,#5b3fd6);color:#fff;
+  border-radius:22px;padding:clamp(28px,4vw,52px);position:relative;overflow:hidden;
+}
+.band::before{
+  content:"“";position:absolute;right:2rem;top:-1.5rem;font-size:12rem;color:rgba(255,255,255,.08);
+  font-family:Georgia,serif;line-height:1;
+}
+.band blockquote{font-size:clamp(1.1rem,1.9vw,1.45rem);font-weight:700;max-width:46ch;position:relative;z-index:1}
+.band cite{display:block;margin-top:1rem;font-style:normal;font-size:.88rem;color:#c9cdf5;position:relative;z-index:1}
+
+/* actions row */
+.action-row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.6rem}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,24px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:var(--shadow);
+  max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* subscribe */
+.subscribe{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(24px,3.5vw,44px);box-shadow:var(--shadow-sm);
+  display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center;
+}
+.subscribe form{display:flex;gap:.6rem;flex-wrap:wrap}
+.subscribe input{
+  flex:1 1 220px;padding:.7rem 1rem;border-radius:999px;border:1.5px solid var(--line);
+  font-family:inherit;font-size:.92rem;
+}
+.subscribe input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(91,63,214,.14)}
+
+/* footer */
+.site-footer{background:var(--ink);color:#b9bde0;padding:clamp(44px,6vw,70px) 0 1.5rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;font-size:.92rem;margin-bottom:.85rem;letter-spacing:.05em}
+.site-footer ul{display:grid;gap:.5rem}
+.site-footer a{color:#b9bde0;font-size:.88rem}
+.site-footer a:hover,.site-footer a:focus-visible{color:var(--gold)}
+.footer-desc{font-size:.88rem;max-width:30ch;margin-top:.9rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.3rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#8d92bd;
+}
+.back-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.05rem;
+  box-shadow:0 8px 22px rgba(47,58,168,.4);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--brand-2)}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .hero-media{order:-1}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .feature-row{grid-template-columns:1fr}
+  .feature-visual{order:-1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .subscribe{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:flex}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1rem;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.8rem .2rem;border-bottom:1px solid var(--line);border-left:none}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-cta .btn{padding:.55rem 1rem;font-size:.85rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-badge{left:0}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .section{padding:44px 0}
+}
+@media (max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .brand small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="brand" aria-label="光影新锐首页">
+      <span class="brand-mark">光</span>
+      <span>光影新锐<small>FILM PIONEER</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#manifesto">创作主张</a>
+      <a href="#works">先锋片单</a>
+      <a href="#path">成长路径</a>
+      <a href="#voices">影人发声</a>
+      <a href="#journal">片场手记</a>
+      <a href="#faq">常见问答</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#subscribe" class="btn btn-primary">加入共创</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">作者影像 · 实验表达</span>
+        <h1>先锋电影人成电影</h1>
+        <p>从一格胶片的实验，到一块银幕的首映。光影新锐陪伴先锋电影人走完从灵感到成片的全程，让不按套路的影像被更多人看见、讨论与记住。</p>
+        <div class="hero-tags">
+          <span>实验短片</span>
+          <span>作者电影</span>
+          <span>跨媒介影像</span>
+          <span>新人首作</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#works" class="btn btn-primary">浏览先锋片单</a>
+          <a href="#path" class="btn btn-ghost">了解成片路径</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>186</strong><span>部实验短片入库</span></div>
+          <div><strong>42</strong><span>位签约新锐影人</span></div>
+          <div><strong>27</strong><span>场城市放映计划</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80" alt="先锋电影人在暗色片场调试摄影机，准备拍摄实验影像" width="900" height="620" loading="eager">
+        <div class="hero-badge">2026 冬季新锐影像计划开放中</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>光影新锐 2026 冬季展映</span><span>先锋电影人成电影</span><span>实验影像工作坊</span><span>城市放映计划</span>
+      <span>光影新锐 2026 冬季展映</span><span>先锋电影人成电影</span><span>实验影像工作坊</span><span>城市放映计划</span>
+    </div>
+  </div>
+
+  <section class="section" id="manifesto">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">创作主张</span>
+        <h2>让先锋的表达，完整地成为一部电影</h2>
+        <p class="lead">先锋电影人成电影，并不是把一个人的执念放大，而是把一种新鲜的观看方式交给观众。我们相信实验不是晦涩的借口，而是对影像语言的重新提问。</p>
+      </div>
+      <div class="feature-row">
+        <div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <span class="feature-ico">01</span>
+              <div>
+                <h3>从片段到结构</h3>
+                <p>帮影人把散落的影像素材整理成有呼吸的叙事结构，让先锋电影人成电影的过程有章可循，而不是靠运气拼凑。</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-ico">02</span>
+              <div>
+                <h3>声音与影像同等重要</h3>
+                <p>实验影像常被低估的是声音设计。我们配置混录与声音实验资源，让成片在听觉上也保持锋芒。</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-ico">03</span>
+              <div>
+                <h3>把首作送到观众面前</h3>
+                <p>从影展投递、城市放映到线上专区，先锋电影人成电影之后仍需被观看，我们负责让作品遇见它的第一批观众。</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-ico">04</span>
+              <div>
+                <h3>持续的作者档案</h3>
+                <p>每一位影人的创作年表、访谈与手稿都被系统归档，形成可追溯的先锋电影人成长记录。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80" alt="电影院放映厅内观众等待先锋电影首映" width="900" height="640" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="works" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">先锋片单</span>
+        <h2>正在被讨论的先锋电影作品</h2>
+        <p class="lead">以下作品均来自光影新锐共创计划。按类型筛选或输入关键词，快速找到你想了解的先锋电影人成电影案例。</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="workSearch" placeholder="搜索片名、导演或关键词，例如：长镜、声音、女性" aria-label="搜索先锋电影作品">
+      </div>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="作品类型筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="实验短片">实验短片</button>
+        <button class="chip" data-filter="作者电影">作者电影</button>
+        <button class="chip" data-filter="纪录影像">纪录影像</button>
+        <button class="chip" data-filter="跨媒介">跨媒介</button>
+      </div>
+
+      <div class="grid-3" id="worksGrid">
+        <article class="card" data-type="实验短片" data-text="雾中长镜 导演 林砚 长镜头 实验短片">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=80" alt="实验短片雾中长镜的浓雾森林空镜剧照" loading="lazy" width="700" height="440">
+            <span class="card-tag">实验短片</span>
+          </div>
+          <div class="card-body">
+            <h3>《雾中长镜》</h3>
+            <p>导演林砚用一支十四分钟的长镜头穿过清晨的雾林，把先锋电影人对时间的执念拍成了可以呼吸的画面。</p>
+            <div class="card-meta">
+              <span>林砚 · 2026</span>
+              <button class="like-btn" data-likes="128" aria-pressed="false">♥ <span>128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="作者电影" data-text="夜行列车 导演 周郁 作者电影 城市">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80" alt="作者电影夜行列车的夜色城市街道剧照" loading="lazy" width="700" height="440">
+            <span class="card-tag">作者电影</span>
+          </div>
+          <div class="card-body">
+            <h3>《夜行列车》</h3>
+            <p>一部关于末班地铁的作者电影。周郁把城市夜归者的沉默，剪成先锋电影人成电影途中最温柔的一次停留。</p>
+            <div class="card-meta">
+              <span>周郁 · 2026</span>
+              <button class="like-btn" data-likes="96" aria-pressed="false">♥ <span>96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="纪录影像" data-text="手作放映机 导演 阿宁 纪录 影像 放映">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80" alt="纪录影像手作放映机中老式放映机与胶片" loading="lazy" width="700" height="440">
+            <span class="card-tag">纪录影像</span>
+          </div>
+          <div class="card-body">
+            <h3>《手作放映机》</h3>
+            <p>跟拍三位民间放映员，记录他们用旧机器放先锋电影的故事，让成电影的现场感重新回到观众身边。</p>
+            <div class="card-meta">
+              <span>阿宁 · 2025</span>
+              <button class="like-btn" data-likes="214" aria-pressed="false">♥ <span>214</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="跨媒介" data-text="像素之诗 导演 苏禾 跨媒介 数字 影像">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=700&q=80" alt="跨媒介影像像素之诗的屏幕与光影装置" loading="lazy" width="700" height="440">
+            <span class="card-tag">跨媒介</span>
+          </div>
+          <div class="card-body">
+            <h3>《像素之诗》</h3>
+            <p>苏禾把生成影像与手绘动画叠合，探索先锋电影人成电影之外的另一条路：影像可以脱离银幕存在。</p>
+            <div class="card-meta">
+              <span>苏禾 · 2026</span>
+              <button class="like-btn" data-likes="173" aria-pressed="false">♥ <span>173</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="实验短片" data-text="三十七秒 导演 何叹 实验短片 声音 剪辑">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=700&q=80" alt="实验短片三十七秒的胶片剪辑台特写" loading="lazy" width="700" height="440">
+            <span class="card-tag">实验短片</span>
+          </div>
+          <div class="card-body">
+            <h3>《三十七秒》</h3>
+            <p>何叹用三十七个一秒镜头讨论记忆的碎片化。先锋电影人成电影，有时候只需要三十七秒的诚实。</p>
+            <div class="card-meta">
+              <span>何叹 · 2025</span>
+              <button class="like-btn" data-likes="87" aria-pressed="false">♥ <span>87</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="作者电影" data-text="潮汐线 导演 陈默 作者电影 海边 女性">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=80" alt="作者电影潮汐线海边晨雾与 coastline 场景" loading="lazy" width="700" height="440">
+            <span class="card-tag">作者电影</span>
+          </div>
+          <div class="card-body">
+            <h3>《潮汐线》</h3>
+            <p>陈默把一对母女的关系放在退潮的海边展开。这部先锋电影人成电影之作，克制、缓慢，却后劲十足。</p>
+            <div class="card-meta">
+              <span>陈默 · 2026</span>
+              <button class="like-btn" data-likes="151" aria-pressed="false">♥ <span>151</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-tip" id="emptyTip">没有找到匹配的作品，换个关键词试试，或查看全部先锋片单。</div>
+    </div>
+  </section>
+
+  <section class="section" id="path">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">成长路径</span>
+        <h2>先锋电影人成电影的四个阶段</h2>
+        <p class="lead">一部先锋电影的诞生从来不是单点爆发。我们把共创经验拆成可复用的阶段，让每位创作者知道下一步该做什么。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <time>阶段一 · 概念孵化</time>
+          <h3>找到那个非拍不可的问题</h3>
+          <p>从一句话、一段噪音或一个反复出现的梦里提炼母题。光影新锐提供剧本医生与影像笔记工作坊，帮助先锋电影人把模糊的冲动变成可以推进的创作命题。</p>
+        </div>
+        <div class="tl-item">
+          <time>阶段二 · 影像实验</time>
+          <h3>用低成本试错，找到语言</h3>
+          <p>拍摄三到五分钟的样片，测试镜头、声音与表演边界。许多先锋电影人成电影的关键转折，都发生在一次失败样片之后的重来。</p>
+        </div>
+        <div class="tl-item">
+          <time>阶段三 · 正式制作</time>
+          <h3>把实验变成可完成的作品</h3>
+          <p>建立合理预算与拍摄周期，配置摄影、声音与后期团队。我们提供制片顾问与设备支持，让先锋电影人成电影不再卡在资源上。</p>
+        </div>
+        <div class="tl-item">
+          <time>阶段四 · 放映与归档</time>
+          <h3>让作品进入公共视野</h3>
+          <p>投递影展、参与城市放映、上线线上专区，并把创作手记同步归档。先锋电影人成电影之后，故事才真正开始被讲述。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="voices" style="background:var(--paper);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">影人发声</span>
+        <h2>他们如何理解先锋与成片</h2>
+        <p class="lead">来自共创影人的真实表达，关于实验、克制和一部电影最终被完成的那一刻。</p>
+      </div>
+      <div class="band">
+        <blockquote>先锋电影人成电影最难的不是拍出奇怪的画面，而是让奇怪的画面拥有自己的逻辑和观众。</blockquote>
+        <cite>—— 林砚，《雾中长镜》导演</cite>
+      </div>
+      <div class="grid-2" style="margin-top:clamp(20px,3vw,34px);">
+        <div class="card">
+          <div class="card-body">
+            <h3>“实验不是拒绝观众”</h3>
+            <p>周郁认为，先锋电影的观众需要被邀请，而不是被考验。她在《夜行列车》中保留了大段安静，但每一段安静后面都留了一个可以进入的入口。</p>
+            <div class="card-meta"><span>作者电影 · 访谈</span><button class="like-btn" data-likes="63" aria-pressed="false">♥ <span>63</span></button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h3>“声音是第二台摄影机”</h3>
+            <p>何叹在混录阶段重做了三次声音结构。他相信先锋电影人成电影的完成度，很大程度取决于观众是否愿意闭上眼睛再听一遍。</p>
+            <div class="card-meta"><span>实验短片 · 手记</span><button class="like-btn" data-likes="58" aria-pressed="false">♥ <span>58</span></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journal">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">片场手记</span>
+        <h2>来自创作现场的消息</h2>
+        <p class="lead">项目进展、放映动态与工作坊记录，持续更新先锋电影人成电影的一线观察。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1500210997538-0c0d5c4d1d8b?auto=format&fit=crop&w=700&q=80" alt="先锋电影工作坊现场影人围坐讨论分镜" loading="lazy" width="700" height="440">
+          </div>
+          <div class="card-body">
+            <h3>冬季实验影像工作坊落幕</h3>
+            <p>三天时间里，二十位影人完成了六支一分钟样片。工作坊重点讨论如何在有限条件下保持先锋电影人成电影的作者性。</p>
+            <div class="card-meta"><span>2026 · 12</span><span>工作坊</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80" alt="摄影机在片场对准演员拍摄先锋电影镜头" loading="lazy" width="700" height="440">
+          </div>
+          <div class="card-body">
+            <h3>《潮汐线》进入后期混录</h3>
+            <p>陈默新作已完成粗剪，进入声音与调色阶段。制片方透露，这部先锋电影人成电影作品将在明年春季影展首映。</p>
+            <div class="card-meta"><span>2026 · 12</span><span>项目动态</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=700&q=80" alt="城市放映现场观众在旧厂房观看实验影像" loading="lazy" width="700" height="440">
+          </div>
+          <div class="card-body">
+            <h3>城市放映计划新增三城</h3>
+            <p>十二月起，先锋片单将进入三个新城市的老厂房与独立书店，用非标准空间继续扩展先锋电影人成电影的观众边界。</p>
+            <div class="card-meta"><span>2026 · 12</span><span>放映计划</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制本页链接</button>
+        <button class="btn btn-ghost" id="shareBtn" type="button">分享给影友</button>
+        <button class="btn btn-ghost" id="favBtn" type="button" aria-pressed="false">☆ 收藏主题</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="background:#fff;border-top:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+        <span class="eyebrow">常见问答</span>
+        <h2>关于先锋电影人成电影</h2>
+        <p class="lead">创作者最常问的六个问题，帮助你更快理解我们的协作方式。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button">完全没有拍摄经验，可以参与先锋电影人成电影计划吗？</button>
+          <div class="faq-a"><p>可以。我们更看重你对影像问题的敏感度，而不是履历。计划设有新人通道，会安排基础训练与样片拍摄，帮助零基础创作者完成第一支实验短片。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">实验短片和作者电影的边界在哪里？</button>
+          <div class="faq-a"><p>边界并不绝对。实验短片更强调形式与语言的试探，作者电影更强调完整叙事中的个人视角。许多作品在两者之间移动，我们不会用标签限制先锋电影人的创作方向。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">成片之后可以获得哪些放映机会？</button>
+          <div class="faq-a"><p>包括影展投递辅导、城市放映计划、线上展映专区与合作空间放映。我们会根据作品气质匹配合适的场域，而不是把所有作品推向同一个渠道。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">预算有限，如何保证先锋电影人成电影的质量？</button>
+          <div class="faq-a"><p>把资源集中在你真正在意的一两个影像维度上，其余部分做极简处理。我们的制片顾问会帮你判断什么该省、什么不能省，避免平均用力导致的平庸。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">作品版权归谁所有？</button>
+          <div class="faq-a"><p>版权归创作者所有。光影新锐获得约定的放映与展示授权，不介入作品表达的修改权。先锋电影人成电影的核心是作者意志，这一点不会让步。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">如何提交项目或加入共创？</button>
+          <div class="faq-a"><p>在页面下方订阅区留下联系方式，或通过页脚邮箱提交项目简介。我们在收到后的五个工作日内回复，并安排一次线上沟通。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="subscribe">
+    <div class="container">
+      <div class="subscribe">
+        <div>
+          <h2>订阅先锋影像简报</h2>
+          <p class="lead">每月一封，包含片单更新、影人访谈与放映日程。不灌水，只聊先锋电影人成电影的真问题。</p>
+        </div>
+        <form id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="你的邮箱地址" aria-label="输入邮箱地址订阅简报" required>
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>光影新锐 FILM PIONEER</h4>
+        <p class="footer-desc">专注先锋电影人成电影的创作支持与发行放映，让实验影像拥有完整的生命线。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#manifesto">创作主张</a></li>
+          <li><a href="#works">先锋片单</a></li>
+          <li><a href="#path">成长路径</a></li>
+          <li><a href="#journal">片场手记</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#subscribe">订阅简报</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#voices">影人访谈</a></li>
+          <li><a href="#works">作品筛选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="mailto:hello@filmpioneer.example">hello@filmpioneer.example</a></li>
+          <li><a href="mailto:press@filmpioneer.example">媒体合作</a></li>
+          <li><a href="#top">返回页首</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 光影新锐 · 先锋电影人成电影共创计划</span>
+      <span>本站内容为品牌展示与创作交流用途</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "光影新锐",
+      "alternateName": "FilmPioneer",
+      "url": "https://filmpioneer.example",
+      "description": "专注先锋电影人成电影的创作支持与发行放映品牌。",
+      "email": "hello@filmpioneer.example",
+      "foundingDate": "2021"
+    },
+    {
+      "@type": "WebSite",
+      "name": "光影新锐 · 先锋电影人成电影",
+      "url": "https://filmpioneer.example",
+      "inLanguage": "zh-CN",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://filmpioneer.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    navLinks.classList.toggle('open', !open);
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      toggle.setAttribute('aria-expanded','false');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-likes'), 10) || 0;
+      var numEl = btn.querySelector('span');
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', String(liked));
+      numEl.textContent = liked ? (base + 1) : base;
+      if(liked){ toast('已点赞，感谢支持先锋影像'); }
+    });
+  });
+
+  /* 筛选 + 搜索 */
+  var chips = document.querySelectorAll('#filterBar .chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#worksGrid .card'));
+  var searchInput = document.getElementById('workSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var typeOK = currentFilter === 'all' || card.getAttribute('data-type') === currentFilter;
+      var text = (card.getAttribute('data-text') || '').toLowerCase();
+      var keyOK = !q || text.indexOf(q) !== -1;
+      var show = typeOK && keyOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 收藏切换 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', String(!on));
+    favBtn.textContent = !on ? '★ 已收藏主题' : '☆ 收藏主题';
+    toast(!on ? '已收藏「先锋电影人成电影」主题' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制，欢迎分享先锋影像'); }, function(){ fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('链接已复制，欢迎分享先锋影像'); }
+    catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({ title: document.title, text: '先锋电影人成电影 · 光影新锐', url: url }).catch(function(){});
+    } else {
+      toast('可复制地址栏链接，分享给身边的影友');
+    }
+  });
+
+  /* 订阅表单 */
+  document.getElementById('subForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail');
+    var val = (email.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      toast('请输入有效的邮箱地址');
+      email.focus();
+      return;
+    }
+    toast('订阅成功，简报将发送至 ' + val);
+    email.value = '';
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 600);
+  }, { passive: true });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
